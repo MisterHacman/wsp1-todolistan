@@ -7,6 +7,25 @@
     <link rel="stylesheet" type="text/css" href="/style.css">
 </head>
 <body>
-  <%= yield %>
+    <header>
+        <h1>Todolistan</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="/">Hem</a></li>
+            <li><a href="/todos">Todos</a></li>
+            <li><a href="/login">Logga in</a></li>
+            <li><a href="/signup">Skapa konto</a></li>
+        </ul>
+    </nav>
+    <%= yield %>
+    <footer>
+        <h1>Kontakta oss</h1>
+        <ul>
+            <li>031 420 69 42</li>
+            <li><a href="mailto:info@todolista.se">info@todolista.se</a></li>
+            <li>Golfrundan 5, 433 51 Öjersjö</li>
+        </ul>
+    </footer>
 </body>
 </html>

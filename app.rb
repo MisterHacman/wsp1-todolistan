@@ -13,8 +13,19 @@ class App < Sinatra::Base
       return @db
     end
 
-    get '/' do        
-        erb(:'todos/index')
+    get '/' do
+        erb :'index'
+    end
+
+    get '/todos' do
+        @priorities = db.execute("SELECT id, name FROM priorities")
+        @todo_hash = {}
+        @priorities.each do |priority|
+            @todo_hash[priority["id"]] = db.execute("SELECT id, name FROM todos WHERE priority_id=?", priority["id"])
+        end
+        ap @priorities
+        ap @todo_hash
+        erb :'todos/index'
     end
 
 end
