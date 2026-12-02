@@ -43,7 +43,6 @@ db.execute('INSERT INTO priorities (name) VALUES ("Brådskande")')
 db.execute('INSERT INTO priorities (name) VALUES ("Prioriterad")')
 db.execute('INSERT INTO priorities (name) VALUES ("Sekundär")')
 db.execute('INSERT INTO priorities (name) VALUES ("Ovesäntlig")')
-db.execute('INSERT INTO priorities (name) VALUES ("Obetydlig")')
 
 db.execute('INSERT INTO roles (name, description) VALUES ("Ägare", "Ytterst ansvarig, men inte skapare")')
 db.execute('INSERT INTO roles (name, description) VALUES ("Vice", "Ställföreträdande ägare")')

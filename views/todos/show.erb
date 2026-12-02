@@ -1,0 +1,28 @@
+<main>
+    <hgroup>
+        <h1><%= @todo["name"] %></h1>
+        <p><%= @todo["description"] %></p>
+    </hgroup>
+    <p><%= @priority["name"] %></p>
+    <p>Ägare: <a href="/users/<%= @user["id"] %>"><%= @user["name"] %></a></p>
+    <section class="border">
+        <h2>Ansvariga</h2>
+        <ul>
+            <% @owners.each do |user| %>
+                <li><a href="/users/<%= user["id"] %>"><%= user["name"] %></a></li>
+            <% end %>
+        </ul>
+    </section>
+    <p><em>Skapad vecka <%= @created.strftime("%V") %>,
+        <time datetime="<%= @todo["created"] %>">
+            <%= @created.day %>:<%= (@created.day - 1) % 10 < 2 ? "a" : "e" %> <%= @swedish_months[@created.month - 1] %>
+        </time>
+    </em></p>
+    <% if @deadline != nil %>
+        <p><em>Deadline vecka <%= @deadline.strftime("%V") %>,
+            <time datetime="<%= @todo["deadline"] %>">
+                <%= @deadline.day %>:<%= (@deadline.day - 1) % 10 < 2 ? "a" : "e" %> <%= @swedish_months[@deadline.month - 1] %>
+            </time>
+        </em></p>
+    <% end %>
+</main>

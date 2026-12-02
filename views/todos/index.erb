@@ -1,10 +1,12 @@
-<% @priorities.each do |priority| %>
-    <section>
-        <h2><%= priority["name"] %></h2>
-        <ul>
-            <% @todo_hash[priority["id"]].each do |todo| %>
-                <li><a href="/todos/<%= todo["id"] %>"><%= todo["name"] %></a></li>
-            <% end %>
-        </ul>
-    </section>
-<% end %>
+<main class="list">
+    <% @priorities.each do |priority| %>
+        <section>
+            <h2><%= priority["name"] %></h2>
+            <ul>
+                <% @todo_hash[priority["id"]].each do |todo| %>
+                    <li><a href="/todos/<%= todo["id"] %>"><%= todo["name"] %></a></li>
+                <% end %>
+            </ul>
+        </section>
+    <% end %>
+</main>
