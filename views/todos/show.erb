@@ -4,24 +4,28 @@
         <p><%= @todo["description"] %></p>
     </hgroup>
     <p><%= @priority["name"] %></p>
-    <p>Ägare: <%= @owner["name"] %></p>
+    <p>Ägare: <%= @creator["name"] %></p>
     <section class="border">
         <h2>Ansvariga</h2>
         <ul>
-            <% @owners.each do |user| %>
+            <% @owners.each do |owner| %>
                 <li>
-                    <%= user["name"] %> - <%= user["role_name"] %>
+                    <%= owner["name"] %> - <%= owner["role_name"] %>
                     <% if @is_owner then %>
                         <div class="indent flex">
-                            <form action="/todos/<%= @todo["id"] %>/patch" method="post">
+                            <form action="/owners/<%= owner["id"] %>/patch" method="post">
                                 <input type="hidden" name="user_id" value="<%= @user["id"] %>">
                                 <input type="hidden" name="password" value="<%= @url_password %>">
+                                <select name="role_id" autocomplete="off">
+                                    <% @roles.each do |role| %>
+                                        <option value="<%= role["id"] %>" <% if role["id"] == owner["role_id"] then %> selected <% end %>>
+                                            <%= role["name"] %>
+                                        </option>
+                                    <% end %>
+                                    <option value="">Ta bort</option>
+                                </select>
+                                <br>
                                 <input type="submit" value="Ändra roll">
-                            </form>
-                            <form action="/todos/<%= @todo["id"] %>/delete" method="post">
-                                <input type="hidden" name="user_id" value="<%= @user["id"] %>">
-                                <input type="hidden" name="password" value="<%= @url_password %>">
-                                <input type="submit" value="Ta bort">
                             </form>
                         </div>
                     <% end %>

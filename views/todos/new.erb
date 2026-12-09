@@ -9,7 +9,7 @@
         <label>Beskrivning: <div class="indent"><input type="text" name="description" autocomplete="off"></div></label>
         <br>
         <label>Prioritet: <div class="indent">
-            <select type="select" name="priority" autocomplete="off">
+            <select name="priority" autocomplete="off">
                 <% @priorities.each do |priority| %>
                     <option value=<%= priority["id"] %>><%= priority["name"] %></option>
                 <% end %>

@@ -44,6 +44,7 @@ class App < Sinatra::Base
         @user_id = id
         @url_password = params["password"]
         @priorities = db.execute("SELECT * FROM priorities")
+        print "Priorities: "
         ap @priorities
         erb :'todos/new'
     end
@@ -62,6 +63,7 @@ class App < Sinatra::Base
         )
         todo_id = db.last_insert_row_id
         db.execute("INSERT INTO owners (todo_id, user_id, role_id) VALUES (?, ?, 1)", [todo_id, params["user_id"]])
+        print "Todo_id: "
         ap todo_id
         redirect "/users/#{params["user_id"]}?password=#{params["password"]}"
     end
@@ -74,7 +76,9 @@ class App < Sinatra::Base
                 JOIN todos ON todos.id=owners.todo_id\
                 JOIN roles ON roles.id=owners.role_id\
                 WHERE owners.user_id=?", id)
+        print "User: "
         ap @user
+        print "Todos: "
         ap @todos
         erb :'users/show'
     end
@@ -89,7 +93,9 @@ class App < Sinatra::Base
             @todo_hash[priority["id"]] = db.execute("SELECT * FROM todos WHERE priority_id=?", priority["id"])
         end
         @completed_todos = db.execute("SELECT * FROM todos WHERE completed=1")
+        print "Priorities: "
         ap @priorities
+        print "Todo hash: "
         ap @todo_hash
         erb :'todos/index'
     end
@@ -105,19 +111,27 @@ class App < Sinatra::Base
             "Januari", "Februari", "Mars", "April", "Maj", "Juni", "Juli", "Augusti", "September", "Oktober", "November", "December"
         ]
         @priority = db.execute("SELECT * FROM priorities WHERE id=?", @todo["priority_id"]).first
-        @owner = db.execute("SELECT id, name FROM users WHERE id=?", @todo["user_id"]).first
+        @creator = db.execute("SELECT id, name FROM users WHERE id=?", @todo["user_id"]).first
         @owners = db.execute(
-            "SELECT users.id, users.name, roles.name as role_name FROM users\
+            "SELECT owners.*, users.name, roles.name as role_name FROM users\
                 JOIN owners ON users.id=owners.user_id\
                 JOIN roles ON owners.todo_id=roles.id\
                 WHERE owners.todo_id=?", params["id"])
         @is_owner = db.execute(
             "SELECT * FROM roles JOIN owners ON roles.id=owners.role_id WHERE owners.user_id=? AND owners.todo_id=?",
-            [params["user_id"], params["todo_id"]])
+            [params["user_id"], params["id"]]
+        ).length > 0
+        @roles = db.execute("SELECT * FROM roles")
+        print "Todo: "
         ap @todo
+        print "Priority: "
         ap @priority
-        ap @owner
+        print "Creator: "
+        ap @creator
+        print "Owners: "
         ap @owners
+        print "Is owner: "
+        ap @is_owner
         erb :'todos/show'
     end
 end
