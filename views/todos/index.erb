@@ -4,9 +4,25 @@
             <h2><%= priority["name"] %></h2>
             <ul>
                 <% @todo_hash[priority["id"]].each do |todo| %>
-                    <li><a href="/todos/<%= todo["id"] %>"><%= todo["name"] %></a></li>
+                    <% if todo["completed"] == 0 %>
+                        <li><a href="/todos/<%= todo["id"] %><% if @user then %>/users/<%= @user["id"]%>?password=<%= @url_password %><% end %>">
+                            <%= todo["name"] %>
+                        </a></li>
+                        <br>
+                    <% end %>
                 <% end %>
             </ul>
         </section>
     <% end %>
+    <section>
+        <h2>Avklarade</h2>
+        <ul>
+            <% @completed_todos.each do |todo| %>
+                <li><a href="/todos/<%=todo["id"]%><% if @user then %>/users/<%= @user["id"] %>?password=<%= @url_password %><% end %>">
+                    <%= todo["name"] %>
+                </a></li>
+                <br>
+            <% end %>
+        </ul>
+    </section>
 </main>

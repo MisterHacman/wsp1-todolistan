@@ -11,8 +11,14 @@
         <h1>Todolistan</h1>
         <nav>
             <ul>
-                <li><a href="/">Hem</a></li>
-                <li><a href="/todos">Todos</a></li>
+                <% if @user == nil then %>
+                    <li><a href="/">Hem</a></li>
+                    <li><a href="/todos">Todos</a></li>
+                <% else %>
+                    <li><a href="/users/<%= @user["id"] %>?password=<%= @url_password %>">Hem</a></li>
+                    <li><a href="/todos/user/<%= @user["id"] %>?password=<%= @url_password %>">Todos</a></li>
+                <% end %>
+                </li>
                 <li><a href="/login">Logga in</a></li>
                 <li><a href="/signup">Skapa konto</a></li>
             </ul>

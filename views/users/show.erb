@@ -1,0 +1,37 @@
+<main>
+    <h1><%= @user["name"] %></h1>
+    <p><a href="/users/<%= @user["id"] %>/todos/new?password=<%= @url_password %>">Ny todo</a></p>
+    <section class="border">
+        <h2>Todos</h2>
+        <ul>
+            <% @todos.each do |todo| %>
+                <li>
+                    <a href="/todos/<%= todo["id"] %>/users/<%= @user["id"] %>?password=<%= @url_password %>"><%= todo["name"] %></a>,
+                    <%= todo["role_name"] %>
+                    <div class="indent flex">
+                    <% if todo["description"] != nil %><br><em><%=todo["description"]%></em><% end %>
+                    <% if todo["user_id"] == @user["id"] %>
+                        <form action="/todos/<%= todo["id"] %>/patch" method="post">
+                            <input type="hidden" name="user_id" value="<%= @user["id"] %>">
+                            <input type="hidden" name="password" value="<%= @url_password %>">
+                            <input type="hidden" name="completed" value="1">
+                            <input type="submit" value="Checka">
+                        </form>
+                        <form action="/todos/<%= todo["id"] %>/edit" method="post">
+                            <input type="hidden" name="user_id" value="<%= @user["id"] %>">
+                            <input type="hidden" name="password" value="<%= @url_password %>">
+                            <input type="submit" value="Ändra">
+                        </form>
+                        <form action="/todos/<%= todo["id"] %>/delete" method="post">
+                            <input type="hidden" name="user_id" value="<%= @user["id"] %>">
+                            <input type="hidden" name="password" value="<%= @url_password %>">
+                            <input type="submit" value="Ta bort">
+                        </form>
+                    <% end %>
+                    </div>
+                </li>
+                <br>
+            <% end %>
+        </ul>
+    </section>
+</main>

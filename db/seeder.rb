@@ -40,7 +40,6 @@ db.execute('CREATE TABLE roles (
 
 puts "🍎 Fyller på med data..."
 db.execute('INSERT INTO priorities (name) VALUES ("Brådskande")')
-db.execute('INSERT INTO priorities (name) VALUES ("Prioriterad")')
 db.execute('INSERT INTO priorities (name) VALUES ("Sekundär")')
 db.execute('INSERT INTO priorities (name) VALUES ("Ovesäntlig")')
 

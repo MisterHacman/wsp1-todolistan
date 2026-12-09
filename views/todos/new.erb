@@ -1,0 +1,23 @@
+<main>
+    <h1>Ny todo</h1>
+    <form action="/todos" method="post">
+        <input type="hidden" name="user_id" value=<%= @user_id %>>
+        <input type="hidden" name="password" value="<%= @url_password %>">
+        <input type="hidden" >
+        <label>Namn: <div class="indent"><input type="text" name="name" autocomplete="off"></div></label>
+        <br>
+        <label>Beskrivning: <div class="indent"><input type="text" name="description" autocomplete="off"></div></label>
+        <br>
+        <label>Prioritet: <div class="indent">
+            <select type="select" name="priority" autocomplete="off">
+                <% @priorities.each do |priority| %>
+                    <option value=<%= priority["id"] %>><%= priority["name"] %></option>
+                <% end %>
+            </select>
+        </div></label>
+        <br>
+        <label> Deadline: <div class="indent"><input type="date" name="deadline"></div></label>
+        <br>
+        <input type="submit" value="Skapa todo">
+    </form>
+</main>

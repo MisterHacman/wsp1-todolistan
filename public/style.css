@@ -67,8 +67,7 @@ main {
     border: #666 solid 0.1rem;
     border-radius: 0.4rem;
     background-color: white;
-    width: 70%;
-    height: 80vh;
+    width: 80%;
 }
 
 .border {
@@ -85,6 +84,15 @@ main {
 .list section {
     height: 100%;
     overflow: auto;
+}
+
+.indent {
+    padding-left: 4rem;
+}
+
+.flex {
+    display: flex;
+    gap: 2%;
 }
 
 footer {

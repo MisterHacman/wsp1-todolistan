@@ -4,12 +4,29 @@
         <p><%= @todo["description"] %></p>
     </hgroup>
     <p><%= @priority["name"] %></p>
-    <p>Ägare: <a href="/users/<%= @user["id"] %>"><%= @user["name"] %></a></p>
+    <p>Ägare: <%= @owner["name"] %></p>
     <section class="border">
         <h2>Ansvariga</h2>
         <ul>
             <% @owners.each do |user| %>
-                <li><a href="/users/<%= user["id"] %>"><%= user["name"] %></a></li>
+                <li>
+                    <%= user["name"] %> - <%= user["role_name"] %>
+                    <% if @is_owner then %>
+                        <div class="indent flex">
+                            <form action="/todos/<%= @todo["id"] %>/patch" method="post">
+                                <input type="hidden" name="user_id" value="<%= @user["id"] %>">
+                                <input type="hidden" name="password" value="<%= @url_password %>">
+                                <input type="submit" value="Ändra roll">
+                            </form>
+                            <form action="/todos/<%= @todo["id"] %>/delete" method="post">
+                                <input type="hidden" name="user_id" value="<%= @user["id"] %>">
+                                <input type="hidden" name="password" value="<%= @url_password %>">
+                                <input type="submit" value="Ta bort">
+                            </form>
+                        </div>
+                    <% end %>
+                </li>
+                <br>
             <% end %>
         </ul>
     </section>
