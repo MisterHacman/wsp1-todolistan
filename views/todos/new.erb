@@ -1,7 +1,7 @@
 <main>
     <h1>Ny todo</h1>
     <form action="/todos" method="post">
-        <input type="hidden" name="user_id" value=<%= @user_id %>>
+        <input type="hidden" name="user_id" value="<%= @user["id"] %>">
         <input type="hidden" name="password" value="<%= @url_password %>">
         <input type="hidden" >
         <label>Namn: <div class="indent"><input type="text" name="name" autocomplete="off"></div></label>

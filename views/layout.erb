@@ -8,10 +8,15 @@
 </head>
 <body>
     <header>
-        <h1>Todolistan</h1>
+        <h1>
+            <% if @user == nil %>
+                <a href="/">Todolistan</a></h1>
+            <% else %>
+                <a href="/users/<%= @user["id"]%>?password=<%= @url_password %>">Todolistan</a></h1>
+            <% end %>
         <nav>
             <ul>
-                <% if @user == nil then %>
+                <% if @user == nil %>
                     <li><a href="/">Hem</a></li>
                     <li><a href="/todos">Todos</a></li>
                 <% else %>

@@ -1,7 +1,7 @@
 <main>
     <hgroup>
         <h1><%= @todo["name"] %></h1>
-        <p><%= @todo["description"] %></p>
+        <p><em><%= @todo["description"] %></em></p>
     </hgroup>
     <p><%= @priority["name"] %></p>
     <p>Ägare: <%= @creator["name"] %></p>
@@ -10,15 +10,17 @@
         <ul>
             <% @owners.each do |owner| %>
                 <li>
-                    <%= owner["name"] %> - <%= owner["role_name"] %>
-                    <% if @is_owner then %>
+                    <% if owner["user_id"] == @user["id"] %>
+                        <a href="/users/<%= @user["id"] %>?password=<%= @url_password %>">Jag</a>:
+                    <% end %> <%= owner["name"] %> - <%= owner["role_name"] %>
+                    <% if @is_owner and owner["user_id"] != @user["id"] %>
                         <div class="indent flex">
-                            <form action="/owners/<%= owner["id"] %>/patch" method="post">
+                            <form action="/owners/<%= owner["id"] %>/update" method="post">
                                 <input type="hidden" name="user_id" value="<%= @user["id"] %>">
                                 <input type="hidden" name="password" value="<%= @url_password %>">
                                 <select name="role_id" autocomplete="off">
                                     <% @roles.each do |role| %>
-                                        <option value="<%= role["id"] %>" <% if role["id"] == owner["role_id"] then %> selected <% end %>>
+                                        <option value="<%= role["id"] %>" <% if role["id"] == owner["role_id"] %> selected <% end %>>
                                             <%= role["name"] %>
                                         </option>
                                     <% end %>
@@ -39,11 +41,13 @@
             <%= @created.day %>:<%= (@created.day - 1) % 10 < 2 ? "a" : "e" %> <%= @swedish_months[@created.month - 1] %>
         </time>
     </em></p>
-    <% if @deadline != nil %>
+    <% if @deadline != nil && @todo["completed"] == 0 %>
         <p><em>Deadline vecka <%= @deadline.strftime("%V") %>,
             <time datetime="<%= @todo["deadline"] %>">
                 <%= @deadline.day %>:<%= (@deadline.day - 1) % 10 < 2 ? "a" : "e" %> <%= @swedish_months[@deadline.month - 1] %>
             </time>
         </em></p>
+    <% elsif @todo["completed"] == 1 %>
+        <p>Avklarad</p>
     <% end %>
 </main>

@@ -11,13 +11,13 @@
                     <div class="indent flex">
                     <% if todo["description"] != nil %><br><em><%=todo["description"]%></em><% end %>
                     <% if todo["user_id"] == @user["id"] %>
-                        <form action="/todos/<%= todo["id"] %>/patch" method="post">
+                        <form action="/todos/<%= todo["id"] %>/update" method="post">
                             <input type="hidden" name="user_id" value="<%= @user["id"] %>">
                             <input type="hidden" name="password" value="<%= @url_password %>">
-                            <input type="hidden" name="completed" value="1">
-                            <input type="submit" value="Checka">
+                            <input type="hidden" name="completed" value="<%= todo["completed"] == 1 ? 0 : 1 %>">
+                            <input type="submit" value="<% if todo["completed"] == 0 %>Checka<% else %>Avchecka<% end %>">
                         </form>
-                        <form action="/todos/<%= todo["id"] %>/edit" method="post">
+                        <form action="/todos/<%= todo["id"] %>/edit" method="get">
                             <input type="hidden" name="user_id" value="<%= @user["id"] %>">
                             <input type="hidden" name="password" value="<%= @url_password %>">
                             <input type="submit" value="Ändra">

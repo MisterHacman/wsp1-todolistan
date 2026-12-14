@@ -41,8 +41,6 @@ class App < Sinatra::Base
 
     get '/users/:id/todos/new' do |id|
         @user, @url_password = validate_password(id, params["password"])
-        @user_id = id
-        @url_password = params["password"]
         @priorities = db.execute("SELECT * FROM priorities")
         print "Priorities: "
         ap @priorities
@@ -115,7 +113,7 @@ class App < Sinatra::Base
         @owners = db.execute(
             "SELECT owners.*, users.name, roles.name as role_name FROM users\
                 JOIN owners ON users.id=owners.user_id\
-                JOIN roles ON owners.todo_id=roles.id\
+                JOIN roles ON owners.role_id=roles.id\
                 WHERE owners.todo_id=?", params["id"])
         @is_owner = db.execute(
             "SELECT * FROM roles JOIN owners ON roles.id=owners.role_id WHERE owners.user_id=? AND owners.todo_id=?",
@@ -133,5 +131,63 @@ class App < Sinatra::Base
         print "Is owner: "
         ap @is_owner
         erb :'todos/show'
+    end
+
+    post '/todos/:id/delete' do |id|
+        @user, @url_password = validate_password(params["user_id"], params["password"])
+        db.execute("DELETE FROM todos WHERE id=?", id)
+        db.execute("DELETE FROM owners WHERE todo_id=?", id)
+        redirect "/users/#{params["user_id"]}?password=#{params["password"]}"
+    end
+
+    get '/todos/:id/edit' do |id|
+        @user, @url_password = validate_password(params["user_id"], params["password"])
+        @todo = db.execute("SELECT * FROM todos WHERE id=?", id).first
+        @priorities = db.execute("SELECT * FROM priorities")
+        print "Todo: "
+        ap @todo
+        print "Priorities: "
+        ap @priorities
+        erb :'todos/edit'
+    end
+
+    post '/owners/:id/update' do |id|
+        @user, @url_password = validate_password(params["user_id"], params["password"])
+        if params["role_id"] == "" then
+            db.execute("DELETE FROM owners WHERE id=?", id)
+        else
+            db.execute("UPDATE owners SET role_id=? WHERE id=?", [params["role_id"], id])
+        end
+        redirect "/users/#{params["user_id"]}?password=#{params["password"]}"
+    end
+    post '/users/:id/update' do |id|
+        @user, @url_password = validate_password(params["user_id"], params["password"])
+        if params.has_key? "name" then
+            db.execute("UPDATE todos SET name=? WHERE id=?", [params["name"], id])
+        end
+        if params.has_key? "password" then
+            db.execute("UPDATE todos SET password=? WHERE id=?", [params["password"], id])
+        end
+        redirect "/users/#{params["user_id"]}?password=#{params["password"]}"
+    end
+    post '/todos/:id/update' do |id|
+        @user, @url_password = validate_password(params["user_id"], params["password"])
+        if params.has_key? "name"
+            db.execute("UPDATE todos SET name=? WHERE id=?", [params["name"], id])
+        end
+        if params.has_key? "description"
+            db.execute("UPDATE todos SET description=? WHERE id=?", [params["description"], id])
+        end
+        if params.has_key? "completed" then
+            db.execute("UPDATE todos SET completed=? WHERE id=?", [params["completed"].to_i, id])
+        end
+        if params.has_key? "deadline"
+            db.execute("UPDATE todos SET deadline=? WHERE id=?", [params["deadline"], id])
+        end
+        if params.has_key? "priority"
+            db.execute("UPDATE todos SET priority_id=? WHERE id=?", [params["priority"], id])
+        end
+        ap params.except("id", "user_id", "password")
+        redirect "/users/#{params["user_id"]}?password=#{params["password"]}"
     end
 end

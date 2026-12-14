@@ -1,0 +1,27 @@
+<main>
+    <h1>Ändra <%= @todo["name"] %></h1>
+    <form action="/todos/<%= @todo["id"] %>/update" method="post">
+        <input type="hidden" name="user_id" value="<%= @user["id"] %>">
+        <input type="hidden" name="password" value="<%= @url_password %>">
+        <input type="hidden" >
+        <label>Namn: <div class="indent">
+            <input type="text" name="name" autocomplete="off" value="<%= @todo["name"] %>">
+        </div></label>
+        <br>
+        <label>Beskrivning: <div class="indent">
+            <input type="text" name="description" autocomplete="off" value="<%= @todo["description"] %>">
+        </div></label>
+        <br>
+        <label>Prioritet: <div class="indent">
+            <select name="priority" autocomplete="off">
+                <% @priorities.each do |priority| %>
+                    <option <% if @todo["priority"] == priority["id"] %> selected <% end %> value=<%= priority["id"] %>><%= priority["name"] %></option>
+                <% end %>
+            </select>
+        </div></label>
+        <br>
+        <label> Deadline: <div class="indent"><input type="date" name="deadline" value="<%= @todo["deadline"] %>"></div></label>
+        <br>
+        <input type="submit" value="Ändra todo">
+    </form>
+</main>
