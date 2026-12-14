@@ -1,0 +1,23 @@
+<main>
+    <h1>Ändra <%= @user["name"] %>:s inloggningsuppgifter</h1>
+    <form action="/users/<%= @user["id"] %>/update" method="post">
+        <input type="hidden" name="old_password" value="<%= @url_password %>">
+        <label>Användarnamn:<br><div class="indent">
+            <input type="text" name="name" autocomplete="off" value="<%= @keep_name ? @name : @user["name"] %>">
+            <% if @invalid_name %><div class="indent" style="color: red;">Ogiltigt namn</div><% end %>
+            <% if @name_taken %><div class="indent" style="color: red;">Namnet är upptaget</div><% end %>
+        </div></label>
+        <br>
+        <label>Lösenord:<br><div class="indent">
+            <input type="password" name="password" value="<%= @remove_password ? @original_password : @password %>">
+            <% if @invalid_password %><div class="indent" style="color: red;">Ogiltigt lösenord; minst 5 tecken</div><% end %>
+        </div></label>
+        <br>
+        <label>Upprepa lösenord:<br><div class="indent">
+            <input type="password" name="password_rep" value="<%= @remove_password ? @original_password : "" %>">
+            <% if @unequal_passwords %><div class="indent" style="color: red;">Fel lösenord</div><% end %>
+        </div></label>
+        <br>
+        <input type="submit" value="Ändra användarnamn och lösenord">
+    </form>
+</main>

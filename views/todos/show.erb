@@ -4,37 +4,57 @@
         <p><em><%= @todo["description"] %></em></p>
     </hgroup>
     <p><%= @priority["name"] %></p>
-    <p>Ägare: <%= @creator["name"] %></p>
+    <p>Skapare: <%= @creator["name"] %></p>
     <section class="border">
         <h2>Ansvariga</h2>
         <ul>
             <% @owners.each do |owner| %>
-                <li>
-                    <% if owner["user_id"] == @user["id"] %>
+                <li style="display: flex">
+                    <% if @is_owner and owner["user_id"] == @user["id"] %>
                         <a href="/users/<%= @user["id"] %>?password=<%= @url_password %>">Jag</a>:
-                    <% end %> <%= owner["name"] %> - <%= owner["role_name"] %>
+                    <% end %> <%= owner["name"] %>
+                    - <% if @is_owner and @role["id"] == 1 and owner["user_id"] != @user["id"]%>
+                        <form action="/owners/<%= owner["id"] %>/update" method="post">
+                            <input type="hidden" name="user_id" value="<%= @user["id"] %>">
+                            <input type="hidden" name="password" value="<%= @url_password %>">
+                            <select name="role_id" autocomplete="off">
+                                <% @roles.each do |role| %>
+                                    <option value="<%= role["id"] %>" <% if role["id"] == owner["role_id"] %> selected <% end %>>
+                                        <%= role["name"] %>
+                                    </option>
+                                <% end %>
+                                <option value="">Ta bort</option>
+                            </select>
+                            <input type="submit" value="Ändra roll">
+                        </form>
+                    <% else %>
+                        <%= owner["role_name"] %>
+                    <% end %></div>
                     <% if @is_owner and owner["user_id"] != @user["id"] %>
-                        <div class="indent flex">
-                            <form action="/owners/<%= owner["id"] %>/update" method="post">
-                                <input type="hidden" name="user_id" value="<%= @user["id"] %>">
-                                <input type="hidden" name="password" value="<%= @url_password %>">
-                                <select name="role_id" autocomplete="off">
-                                    <% @roles.each do |role| %>
-                                        <option value="<%= role["id"] %>" <% if role["id"] == owner["role_id"] %> selected <% end %>>
-                                            <%= role["name"] %>
-                                        </option>
-                                    <% end %>
-                                    <option value="">Ta bort</option>
-                                </select>
-                                <br>
-                                <input type="submit" value="Ändra roll">
-                            </form>
                         </div>
                     <% end %>
                 </li>
                 <br>
             <% end %>
         </ul>
+        <% if @role["id"] == 1 and @non_owners.length > 0 %>
+            <form action="/owners" method="post">
+                <input type="hidden" name="id" value="<%= @user["id"] %>">
+                <input type="hidden" name="password" value="<%= @url_password %>">
+                <input type="hidden" name="todo_id" value="<%= @todo["id"] %>">
+                <select name="user_id" autocomplete="off">
+                    <% @non_owners.each do |user| %>
+                        <option value="<%= user["id"] %>"><%= user["name"] %></option>
+                    <% end %>
+                </select>
+                <select name="role_id" autocomplete="off">
+                    <% @roles.each do |role| %>
+                        <option value="<%= role["id"] %>"><%= role["name"] %></option>
+                    <% end %>
+                </select>
+                <input type="submit" value="Lägg till ansvarig">
+            </form>
+        <% end %>
     </section>
     <p><em>Skapad vecka <%= @created.strftime("%V") %>,
         <time datetime="<%= @todo["created"] %>">

@@ -1,0 +1,22 @@
+<main>
+    <h1>Ny användare</h1>
+    <form action="/users" method="post">
+        <label>Användarnamn:<br><div class="indent">
+            <input type="text" name="name" autocomplete="off" value="<%= @keep_name ? @name : "" %>">
+            <% if @invalid_name %><div class="indent" style="color: red;">Ogiltigt namn</div><% end %>
+            <% if @name_taken %><div class="indent" style="color: red;">Namnet är upptaget</div><% end %>
+        </div></label>
+        <br>
+        <label>Lösenord:<br><div class="indent">
+            <input type="password" name="password" value="<%= @remove_password ? "" : @password %>">
+            <% if @invalid_password %><div class="indent" style="color: red;">Ogiltigt lösenord; minst 5 tecken</div><% end %>
+        </div></label>
+        <br>
+        <label>Upprepa lösenord:<br><div class="indent">
+            <input type="password" name="password_rep">
+            <% if @unequal_passwords %><div class="indent" style="color: red;">Fel lösenord</div><% end %>
+        </div></label>
+        <br>
+        <input type="submit" value="Skapa konto">
+    </form>
+</main>
