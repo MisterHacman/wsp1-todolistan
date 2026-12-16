@@ -10,6 +10,10 @@ body {
     align-items: center;
 }
 
+body * {
+    transition: color 0.5s;
+}
+
 h1,
 h2,
 h3 {
@@ -29,7 +33,6 @@ input[type="submit"],
 select {
     text-decoration: none;
     color: #666;
-    transition: color 0.5s;
 }
 
 select {
@@ -59,6 +62,16 @@ a:hover,
 input[type="submit"]:hover,
 select:hover {
     color: blue;
+}
+
+.green:hover,
+input[type="submit"].green:hover {
+    color: #0a2;
+}
+
+.red:hover,
+input[type="submit"].red:hover {
+    color: red;
 }
 
 header {

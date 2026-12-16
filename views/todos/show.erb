@@ -23,7 +23,7 @@
                                         <%= role["name"] %>
                                     </option>
                                 <% end %>
-                                <option value="">Ta bort</option>
+                                <option style="color: red;" value="">Ta bort</option>
                             </select>
                             <input type="submit" value="Ändra roll">
                         </form>
@@ -52,17 +52,17 @@
                         <option value="<%= role["id"] %>"><%= role["name"] %></option>
                     <% end %>
                 </select>
-                <input type="submit" value="Lägg till ansvarig">
+                <input class="green" type="submit" value="Lägg till ansvarig">
             </form>
         <% end %>
     </section>
-    <p><em>Skapad vecka <%= @created.strftime("%V") %>,
+    <p class="green"><em>Skapad vecka <%= @created.strftime("%V") %>,
         <time datetime="<%= @todo["created"] %>">
             <%= @created.day %>:<%= (@created.day - 1) % 10 < 2 ? "a" : "e" %> <%= @swedish_months[@created.month - 1] %>
         </time>
     </em></p>
     <% if @deadline != nil && @todo["completed"] == 0 %>
-        <p><em>Deadline vecka <%= @deadline.strftime("%V") %>,
+        <p class="red"><em>Deadline vecka <%= @deadline.strftime("%V") %>,
             <time datetime="<%= @todo["deadline"] %>">
                 <%= @deadline.day %>:<%= (@deadline.day - 1) % 10 < 2 ? "a" : "e" %> <%= @swedish_months[@deadline.month - 1] %>
             </time>

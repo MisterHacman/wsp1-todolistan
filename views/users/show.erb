@@ -1,14 +1,14 @@
 <main>
     <h1><%= @user["name"] %></h1>
     <p><a href="/users/<%= @user["id"] %>/edit?password=<%= @url_password %>">Ändra användarnamn och lösenord</a></p>
-    <p><a href="/users/<%= @user["id"] %>/todos/new?password=<%= @url_password %>">Ny todo</a></p>
+    <p><a class="green" href="/users/<%= @user["id"] %>/todos/new?password=<%= @url_password %>">Ny todo</a></p>
     <section class="border">
         <h2>Todos</h2>
         <ul>
             <% @todos.each do |todo| %>
                 <li>
-                    <a href="/todos/<%= todo["id"] %>/users/<%= @user["id"] %>?password=<%= @url_password %>"><%= todo["name"] %></a>,
-                    <%= todo["role_name"] %>
+                    <a href="/todos/<%= todo["id"] %>/users/<%= @user["id"] %>?password=<%= @url_password %>"><%= todo["name"] %></a>
+                    - <%= todo["role_name"] %>
                     <div class="indent flex">
                     <% if todo["description"] != nil %><br><em><%=todo["description"]%></em><% end %>
                     <% if todo["user_id"] == @user["id"] %>
@@ -16,7 +16,7 @@
                             <input type="hidden" name="user_id" value="<%= @user["id"] %>">
                             <input type="hidden" name="password" value="<%= @url_password %>">
                             <input type="hidden" name="completed" value="<%= todo["completed"] == 1 ? 0 : 1 %>">
-                            <input type="submit" value="<% if todo["completed"] == 0 %>Checka<% else %>Avchecka<% end %>">
+                            <input class="<%= todo["completed"] == 0 ? "green" : "red" %>" type="submit" value="<%= todo["completed"] == 0 ? "Checka" : "Avchecka" %>">
                         </form>
                         <form action="/todos/<%= todo["id"] %>/edit" method="get">
                             <input type="hidden" name="user_id" value="<%= @user["id"] %>">
@@ -26,7 +26,7 @@
                         <form action="/todos/<%= todo["id"] %>/delete" method="post">
                             <input type="hidden" name="user_id" value="<%= @user["id"] %>">
                             <input type="hidden" name="password" value="<%= @url_password %>">
-                            <input type="submit" value="Ta bort">
+                            <input class="red" type="submit" value="Ta bort">
                         </form>
                     <% end %>
                     </div>
@@ -38,6 +38,6 @@
     <br>
     <form action="/users/<%= @user["id"]%>/delete" method="post">
         <input type="hidden" name="password" value="<%= @url_password %>">
-        <input type="submit" value="Ta bort konto">
+        <input class="red" type="submit" value="Ta bort konto">
     </form>
 </main>
